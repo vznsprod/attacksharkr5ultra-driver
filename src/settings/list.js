@@ -2,6 +2,9 @@ const { DPI_MIN, DPI_MAX, DPI_STEP } = require('../config/device')
 const rate = require('../commands/rate')
 const dpi = require('../commands/dpi')
 const sleep = require('../commands/sleep')
+const toggles = require('../commands/toggles')
+
+const onoff = (v) => (v?'on':'off')
 
 module.exports = [
   {
@@ -30,5 +33,33 @@ module.exports = [
     format: (v) => (v === 'off' ? 'off' : `${v}m`),
     get: sleep.getSleep,
     set: sleep.setSleep,
+  },
+  {
+    key: 'angleSnap',
+    label: 'Angle snap',
+    options: [0, 1],
+    format: onoff,
+    ...toggles.angleSnap,
+  },
+  {
+    key: 'ripple',
+    label: 'Ripple',
+    options: [0, 1],
+    format: onoff,
+    ...toggles.ripple,
+  },
+  {
+    key: 'motionSync',
+    label: 'Motion sync',
+    options: [0, 1],
+    format: onoff,
+    ...toggles.motionSync,
+  },
+  {
+    key: 'tracking',
+    label: 'Competitive mode',
+    options: [0, 1],
+    format: onoff,
+    ...toggles.tracking,
   },
 ]

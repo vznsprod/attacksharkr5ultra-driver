@@ -112,3 +112,7 @@ Bytes are request bytes 2..7+.
 `02 02 01 0A prof 0/1` / `8A` - ripple control
 
 `02 02 01 0D prof 0/1` / `8D` - separate X/Y DPI
+
+`02 02 01 13 prof 0/1` / `93` - tracking mode ("Hunting Shark Competitive Mode")
+
+On/off commands (`04`, `09`, `0A`, `0D`, `13`): read value → resp 8, `00` off, `01` on.
