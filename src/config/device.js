@@ -1,0 +1,16 @@
+module.exports = {
+  VID: 0x373e,
+  PIDS: [0x0047, 0x0046],
+  INTERFACE: 2,
+  TARGET: 0x002,
+  STATUS: {
+    OK: 0xa1,
+    OK_ALT: 0x02,
+  },
+  RATE_TO_CODE: { 125: 0x08, 250: 0x04, 500: 0x02, 1000: 0x01, 2000: 0x20, 4000: 0x40, 8000: 0x80 },
+  CODE_TO_RATE: { 0x08: 125, 0x04: 250, 0x02: 500, 0x01: 1000, 0x10: 1000, 0x20: 2000, 0x40: 4000, 0x80: 8000 },
+  DPI_MIN: 50,
+  DPI_MAX: 42000,
+  DPI_STEP: 50,
+  SLEEP_OFF: 0xffff,
+}
