@@ -1,9 +1,18 @@
 const { select, number } = require('@inquirer/prompts')
 const settings = require('../settings/list')
 const { getBattery } = require('../commands/battery')
+const { getProfileCount, setProfile } = require('../commands/profile')
+
+async function load(ctx, values) {
+  for (const s of settings) {
+    values[s.key] = await s.get(ctx.send, ctx.profile).catch(() => null)
+  }
+}
 
 async function startApp(ctx) {
   const values = {}
+  const profileCount = await getProfileCount(ctx.send).catch(() => 1)
+  await load(ctx, values)
   for (const s of settings) {
     values[s.key] = await s.get(ctx.send, ctx.profile).catch(() => null)
   }
@@ -16,6 +25,7 @@ async function startApp(ctx) {
     const key = await select({
       message: 'Settings',
       choices: [
+        { name: `${'Profile'.padEnd(18)} ${ctx.profile}`, value: 'profile' },
         ...settings.map((s) => ({
           name: `${s.label.padEnd(18)} ${values[s.key] == null ? '—' : s.format(values[s.key])}`,
           value: s.key,
@@ -26,6 +36,17 @@ async function startApp(ctx) {
 
     if (key === 'exit') break
     const s = settings.find((x) => x.key === key)
+    if (key === 'profile') {
+      const id = await select({
+        message: 'Profile',
+        choices: Array.from({ length: profileCount }, (_, i) => ({ name: `Profile ${i + 1}`, value: i + 1 })),
+        default: ctx.profile,
+      })
+      await setProfile(ctx.send, id)
+      ctx.profile = id
+      await load(ctx, values)
+      continue
+    }
 
     const value = s.options
       ? await select({

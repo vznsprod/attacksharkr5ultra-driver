@@ -37,3 +37,6 @@ AI was used to assist with reverse engineering the website (protocols), obtainin
 
 ## disclaimer
 tested only on firmware version 0.0.12.0
+
+## protocols
+[protocols.md](/protocols.md)

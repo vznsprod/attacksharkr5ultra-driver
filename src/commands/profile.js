@@ -5,4 +5,8 @@ async function getProfile(send) {
 async function setProfile(send, id) {
   await send([0x01, 0x00, 0x05, id])
 }
-module.exports = { getProfile, setProfile }
+async function getProfileCount(send) {
+  const r = await send([0x01, 0x00, 0x86])
+  return r[7]
+}
+module.exports = { getProfile, setProfile, getProfileCount }
