@@ -15,6 +15,7 @@ the protocol was figured out by reading the official web driver’s code
 - rate settings
 - dpi settings
 - sleep settings
+- select profile
 - show battery percent
 
 # installing
