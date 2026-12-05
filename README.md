@@ -1,7 +1,7 @@
 # attacksharkr5ultra-driver
 This is an unofficial driver for the Attack Shark R5 Ultra mouse.
 
-![photo](/assets/1.png)
+![photo](/assets/1.jpg)
 
 # stack
 nodejs, node-hid, @inquirer/prompts
