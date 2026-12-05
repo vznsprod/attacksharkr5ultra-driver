@@ -36,4 +36,4 @@ npm run start
 AI was used to assist with reverse engineering the website (protocols), obtaining the bytes to be sent, and providing some guidance on how to correctly send the packets.
 
 ## disclaimer
-tested only on firmware version 0.0.12.0# attacksharkr5ultra-driver
+tested only on firmware version 0.0.12.0
